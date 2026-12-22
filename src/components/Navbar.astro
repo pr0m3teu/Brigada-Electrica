@@ -90,7 +90,6 @@ const pageContent = document.querySelectorAll<HTMLElement>("body > main, body > 
 function setMenuOpen(open: boolean, returnFocus = false) {
   if (!toggle || !sidebar) return;
   toggle.setAttribute("aria-expanded", String(open));
-  toggle.setAttribute("aria-label", open ? "Închide meniul" : "Deschide meniul");
   sidebar.inert = !open;
   pageContent.forEach((element) => { element.inert = open; });
   document.body.classList.toggle("menu-open", open);
