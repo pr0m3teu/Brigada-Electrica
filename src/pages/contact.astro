@@ -2,144 +2,149 @@
 import MainLayout from "../layouts/MainLayout.astro"
 import "../styles/contact.css"
 
-const description = "Contactează Brigada Electrică din Iași pentru instalații și reparații electrice. Telefon 0740 543 785, WhatsApp sau e-mail. Răspundem rapid.";
+const description = "Contactează Brigada Electrică pentru reparații, instalații electrice și automatizări smart home în Iași. Cere o ofertă, sună sau scrie-ne pe WhatsApp.";
 
 ---
 <MainLayout pageDescription={description}>
-<title slot="title">Brigada Electrică - Contact</title>
+  <title slot="title">Contact | Brigada Electrică Iași</title>
 
-<!-- Hero -->
-<section class="bg-main-blue px-6 py-14 md:py-20 lg:px-12 text-center border-b-4 border-main-gold">
-    <p class="text-main-gold font-semibold text-sm uppercase mb-4">
-        Date de contact
-    </p>
-    <h1 class="font-bold text-white section-header-size mb-4">
-        Contactați Brigada Electrică
-    </h1>
-    <p class="text-gray-300 text-lg md:text-xl lg:w-2/3 mx-auto leading-relaxed">
-        Societate autorizată ANRE pentru execuția de instalații electrice.
-        Vă răspundem în cel mai scurt timp, în baza informațiilor transmise.
-    </p>
-</section>
+  <main>
+    <section class="relative isolate overflow-hidden bg-main-blue-950 px-5 py-14 text-white sm:px-8 lg:py-20">
+      <div aria-hidden="true" class="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_75%_5%,rgba(60,121,195,0.25),transparent_45%)]"></div>
+      <div class="content-wrap">
+        <p class="mb-4 text-sm font-bold uppercase tracking-[0.18em] text-secondary-gold">Hai să discutăm</p>
+        <h1 class="max-w-4xl text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl">Povestește-ne ce ai nevoie.<br class="hidden sm:block" /> <span class="text-secondary-gold">Te ajutăm cu următorul pas.</span></h1>
+        <p class="mt-5 max-w-2xl text-lg leading-relaxed text-gray-300 sm:text-xl">Poate fi o reparație, o lucrare nouă sau o idee de smart home. Spune-ne pe scurt despre ce este vorba — fără termeni tehnici.</p>
+        <div class="mt-7 flex flex-col gap-3 sm:flex-row">
+          <a href="#contact-form" class="inline-flex min-h-13 items-center justify-center rounded-xl bg-main-gold px-6 py-3 font-semibold text-white transition hover:bg-secondary-gold">Cere o ofertă <span aria-hidden="true" class="ml-2">↓</span></a>
+          <a href="tel:+40740543785" class="inline-flex min-h-13 items-center justify-center gap-2 rounded-xl border border-white/25 px-6 py-3 font-semibold text-white transition hover:bg-white/10">
+            <svg aria-hidden="true" class="h-5 w-5" viewBox="0 0 24 24" fill="none"><path d="M5.2 3.8 8 3.2l2.1 4.7-1.8 1.7a15 15 0 0 0 6.1 6.1l1.7-1.8 4.7 2.1-.6 2.8c-.2 1-1.1 1.7-2.1 1.6C10 19.5 4.5 14 3.6 5.9c-.1-1 .6-1.9 1.6-2.1Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Sună: 0740 543 785
+          </a>
+        </div>
+      </div>
+    </section>
 
-
-
-<main class="grid lg:grid-cols-2 lg:gap-12 lg:mx-16 pb-10">
-    <div class="p-10">
-        <h2 class="text-3xl font-semibold mb-4">Trimiteți-ne detalii</h2>
-        <p class="text-lg text-gray-600 mb-8">Completați formularul și vă contactăm noi în cel mai scurt timp.</p>
-        <form id="contact-form" class="grid gap-4" 
-            action="https://formspree.io/f/xgojavkq"
-            method="POST">
-            
-            <div>
-                <label class="font-poppins font-medium" for="name">Nume *</label><br>
-                <input type="text" name="name" id="name" placeholder="Numele dumneavoastră"
-                    class="border-2 px-4 py-2 border-main-gold rounded-xl mt-2 w-full"/><br>
-                <p id="nameError" class="text-sm text-red-600 mt-1"></p>
+    <section class="content-wrap grid gap-6 px-4 py-8 sm:px-8 sm:py-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-8 lg:px-12 lg:py-16">
+      <div class="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8 lg:p-10">
+        <div class="mb-7">
+          <p class="mb-2 text-sm font-bold uppercase tracking-[0.15em] text-main-gold">Solicitare de ofertă</p>
+          <h2 class="text-2xl font-bold text-main-blue sm:text-3xl">Ce ai în plan?</h2>
+          <p class="mt-3 leading-relaxed text-gray-600">Completează câteva detalii și lasă-ne un număr la care te putem contacta.</p>
+        </div>
+        <form class="grid gap-5" id="contact-form" action="https://formspree.io/f/xgojavkq" method="POST" novalidate>
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div class="form-field">
+              <label for="name">Nume <span aria-hidden="true">*</span></label>
+              <input type="text" name="name" id="name" autocomplete="name" required maxlength="50" placeholder="Cum te numești?" aria-describedby="nameError" />
+              <p id="nameError" class="form-field-error" aria-live="polite"></p>
             </div>
-
-            <div>
-                <label class="font-poppins font-medium" for="telefon">Telefon *</label><br>
-                <input type="tel" name="telefon" id="telefon" placeholder="Nr. telefon"
-                    class="border-2 px-4 py-2 border-main-gold rounded-xl mt-2 w-full"/><br>
-                <p id="telefonError" class="text-sm text-red-600 mt-1"></p>
+            <div class="form-field">
+              <label for="telefon">Telefon <span aria-hidden="true">*</span></label>
+              <input type="tel" name="telefon" id="telefon" autocomplete="tel" inputmode="tel" required placeholder="07xx xxx xxx" aria-describedby="telefonError" />
+              <p id="telefonError" class="form-field-error" aria-live="polite"></p>
             </div>
-            
-            <div>
-                <label class="font-poppins font-medium" for="email">Email</label><br>
-                <input type="email" name="email" id="email" placeholder="Email (optional)"
-                    class="border-2 px-4 py-2 border-main-gold rounded-xl mt-2 w-full"/><br>
-                <p id="emailError" class="text-sm text-red-600 mt-1"></p>
+          </div>
+
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div class="form-field">
+              <label for="email">Email <span class="font-normal text-gray-500">(opțional)</span></label>
+              <input type="email" name="email" id="email" autocomplete="email" placeholder="nume@exemplu.ro" aria-describedby="emailError" />
+              <p id="emailError" class="form-field-error" aria-live="polite"></p>
             </div>
-
-            <div>
-                <label class="font-poppins font-medium" for="interes">Ce vă interesează *</label><br>
-                <div class="custom-select-wrapper">
-                    <select class="custom-select" name="interes" id="interes">
-                        <option value="" disabled selected>Alegeți o opțiune</option>
-                        <option value="reparații & mentenanță">Reparații & mentenanță</option>
-                        <option value="tablou electric">Tablou electric nou</option>
-                        <option value="iluminat inteligent">Iluminat inteligent</option>
-                        <option value="urgență">Urgentă electrică</option>
-                        <option value="altceva">Altceva</option>
-                    </select>
-                    <p id="interesError" class="text-sm text-red-600 mt-1"></p>
-                </div>
+            <div class="form-field">
+              <label for="oras">Oraș / cartier <span class="font-normal text-gray-500">(opțional)</span></label>
+              <input type="text" name="oras" id="oras" autocomplete="address-level2" placeholder="Ex.: Copou, Iași" />
             </div>
-            
-            <div>
-                <label class="font-poppins font-medium" for="oras">Oraș / Cartier</label><br>
-                <input type="text" name="oras" id="oras" placeholder="ex: Copou, Iași"
-                    class="border-2 px-4 py-2 border-main-gold rounded-xl mt-2 w-full"/><br>
-                
+          </div>
+
+          <div class="form-field">
+            <label for="interes">Cu ce te putem ajuta? <span aria-hidden="true">*</span></label>
+            <div class="custom-select-wrapper">
+              <select class="custom-select" name="interes" id="interes" required aria-describedby="interesError">
+                <option value="" disabled selected>Alege tipul lucrării</option>
+                <option value="reparații & mentenanță">Reparație sau mentenanță</option>
+                <option value="instalație electrică">Instalație electrică / tablou</option>
+                <option value="iluminat inteligent">Smart home / iluminat inteligent</option>
+                <option value="urgență">Problemă urgentă</option>
+                <option value="altceva">Altceva</option>
+              </select>
             </div>
+            <p id="interesError" class="form-field-error" aria-live="polite"></p>
+          </div>
 
-            <div>
-            <label for="detalii" class="block font-medium text-main-blue mb-1.5">Detalii (opțional)</label>
-            <textarea id="detalii" name="detalii" rows="4"
-                class="w-full px-4 py-3 rounded-lg border-2 border-main-gold focus:border-main-blue focus:outline-none transition-colors resize-none"
-                placeholder="Descrieți pe scurt problema sau ce aveți nevoie..."/>
-                <p id="detaliiError" class="text-sm text-red-600 mt-1"></p>
+          <div class="form-field">
+            <label for="detalii">Câteva detalii <span class="font-normal text-gray-500">(opțional)</span></label>
+            <textarea id="detalii" name="detalii" rows="4" aria-describedby="detaliiError" maxlength="2000" placeholder="Ce se întâmplă sau ce ai vrea să obții? Dacă poți, menționează zona lucrării."></textarea>
+            <p id="detaliiError" class="form-field-error" aria-live="polite"></p>
+          </div>
+
+          <div class="rounded-xl bg-main-blue-50 p-4">
+            <div class="flex items-start gap-3">
+              <input type="checkbox" id="gdpr" name="gdpr" required aria-describedby="gdpr-error" class="mt-1 h-4 w-4 shrink-0 accent-main-blue" />
+              <label for="gdpr" class="text-sm leading-relaxed text-main-blue-900">Sunt de acord ca datele mele să fie folosite pentru a fi contactat(ă) în legătură cu această solicitare. <span aria-hidden="true">*</span></label>
             </div>
-            
-            <div class="flex items-start gap-2">
-            <input type="checkbox" id="gdpr" name="gdpr" required class="mt-1 accent-main-blue"/>
-            <label for="gdpr" class="text-sm text-gray-500">
-                Sunt de acord ca datele mele să fie folosite pentru a fi contactat în legătură cu această solicitare. *
-            </label>
-            </div>
-            <p id="gdpr-error" class="form-error hidden text-sm text-red-600">Te rugăm să confirmi acordul pentru a continua.</p>
+            <p id="gdpr-error" class="form-error hidden pl-7 pt-2 text-sm text-red-700">Te rugăm să confirmi acordul pentru a continua.</p>
+          </div>
 
-            <button type="submit"
-            class="w-full btn-primary bg-main-blue text-main-white font-semibold py-3.5 rounded-lg hover:shadow-xl transition-colors text-lg border-2 border-main-blue hover:bg-main-blue-800">
-                Transmiteți solicitarea
-            </button>
+          <button type="submit" class="btn-primary inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-xl border-2 border-main-blue bg-main-blue px-5 py-3.5 text-base font-semibold text-white hover:bg-main-blue-800 sm:w-fit sm:min-w-56">
+            Trimite solicitarea <span aria-hidden="true">→</span>
+          </button>
 
-            <p id="form-success" class="hidden text-center text-main-blue font-semibold bg-main-blue/5 border border-main-blue/20 py-3 rounded-lg">
-            <i class="fa-solid fa-circle-check mr-1 text-main-gold"></i>
-                Solicitarea a fost înregistrată. Vă vom contacta în cel mai scurt timp, în limitele programului de lucru.
-            </p>
-
-
-            <input type="hidden" name="_subject" value="Solicitare nouă — Brigada Electrică"/>
-            <input type="text" name="_gotcha" style="display:none"/>
+          <p id="form-success" role="status" tabindex="-1" class="hidden rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm font-medium leading-relaxed text-emerald-900">
+            <svg aria-hidden="true" class="mr-1 inline h-5 w-5 align-text-bottom text-emerald-700" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="m8 12 2.5 2.5L16.5 9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Solicitarea a fost înregistrată. Te vom contacta în timpul programului de lucru.
+          </p>
+          <p id="form-error" role="alert" tabindex="-1" class="hidden rounded-xl border border-red-200 bg-red-50 p-4 text-sm font-medium leading-relaxed text-red-800">Solicitarea nu a putut fi trimisă. Verifică conexiunea sau sună-ne la <a class="underline" href="tel:+40740543785">0740 543 785</a>.</p>
+          <input type="hidden" name="_subject" value="Solicitare nouă — Brigada Electrică" />
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
         </form>
-    </div>
+      </div>
 
-    <div class="mx-6 my-10 py-8 px-6 bg-main-blue lg:p-20 lg:py-12 rounded-2xl h-fit lg:mt-20">
-        <div class="my-4">
-            <h3 class="text-main-white text-lg font-bold mb-3 flex items-center gap-2">
-            <i class="fa-regular fa-clock text-main-gold"></i> Program
-            </h3>
-            <ul class="text-gray-300 text-sm space-y-1">
-            <li class="flex justify-between"><span>Luni - Vineri</span><span>08:00 - 19:00</span></li>
-            <li class="flex justify-between"><span>Sâmbătă</span><span>09:00 - 14:00</span></li>
-            <li class="flex justify-between"><span>Duminică</span><span>Doar urgențe</span></li>
-            </ul>
-        </div>
+      <aside class="space-y-5 lg:sticky lg:top-28 lg:self-start">
+        <section class="rounded-2xl bg-main-blue p-6 text-white shadow-lg sm:p-8">
+          <p class="text-sm font-bold uppercase tracking-[0.15em] text-secondary-gold">Vrei să vorbim direct?</p>
+          <h2 class="mt-2 text-2xl font-bold">Alege cum îți e mai ușor.</h2>
+          <p class="mt-3 text-sm leading-relaxed text-gray-300">Pentru o problemă urgentă, sună-ne. Pentru un proiect, ne poți trimite un mesaj și revenim cu întrebările potrivite.</p>
+          <div class="mt-6 grid gap-3">
+            <a href="tel:+40740543785" class="flex min-h-14 items-center gap-3 rounded-xl bg-main-gold px-4 py-3 font-semibold text-white transition hover:bg-secondary-gold">
+              <svg aria-hidden="true" class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none"><path d="M5.2 3.8 8 3.2l2.1 4.7-1.8 1.7a15 15 0 0 0 6.1 6.1l1.7-1.8 4.7 2.1-.6 2.8c-.2 1-1.1 1.7-2.1 1.6C10 19.5 4.5 14 3.6 5.9c-.1-1 .6-1.9 1.6-2.1Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span><span class="block text-xs font-medium text-white/75">Sună-ne</span><span>0740 543 785</span></span>
+            </a>
+            <a href="https://wa.me/40740543785?text=Bun%C4%83%20ziua%2C%20a%C8%99%20dori%20s%C4%83%20discut%C4%83m%20despre%20o%20lucrare." target="_blank" rel="noopener noreferrer" class="flex min-h-14 items-center gap-3 rounded-xl border border-green-300/50 px-4 py-3 font-semibold text-green-200 transition hover:bg-green-900/30">
+              <svg aria-hidden="true" class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.7 7.4L3.5 20l1.1-4.1a8.5 8.5 0 1 1 15.9-4.4Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 11.8h.01M12 11.8h.01M16 11.8h.01" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+              Scrie-ne pe WhatsApp
+            </a>
+            <a href="mailto:brigada.electrica.is@gmail.com" class="flex min-h-12 items-center gap-3 px-1 text-sm text-gray-300 underline decoration-white/25 underline-offset-4 hover:text-white">
+              <svg aria-hidden="true" class="h-5 w-5 shrink-0 text-secondary-gold" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              brigada.electrica.is@gmail.com
+            </a>
+          </div>
+        </section>
 
-        <hr class="border-white/10">
+        <section class="rounded-2xl border border-slate-200 bg-white p-6 sm:p-7">
+          <h2 class="flex items-center gap-2 text-lg font-bold text-main-blue"><svg aria-hidden="true" class="h-5 w-5 text-main-gold" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg> Program</h2>
+          <dl class="mt-4 space-y-3 text-sm">
+            <div class="flex justify-between gap-4"><dt class="text-gray-600">Luni – Vineri</dt><dd class="font-semibold text-main-blue">08:00 – 19:00</dd></div>
+            <div class="flex justify-between gap-4"><dt class="text-gray-600">Sâmbătă</dt><dd class="font-semibold text-main-blue">09:00 – 14:00</dd></div>
+            <div class="flex justify-between gap-4"><dt class="text-gray-600">Duminică</dt><dd class="font-semibold text-main-blue">Doar urgențe</dd></div>
+          </dl>
+        </section>
 
-        <div class="my-4">
-            <h3 class="text-main-white text-lg font-bold mb-3 flex items-center gap-2">
-            <i class="fa-solid fa-location-dot text-main-gold"></i> Zonă deservită
-            </h3>
-            <p class="text-gray-300 text-sm">
-            Iași și împrejurimi: Copou, Tătărași, Păcurari, Nicolina, Dacia,
-            Bucium și comunele limitrofe.
-            </p>
-        </div>
-    </div>
-
-</main>
-
+        <section class="rounded-2xl border border-slate-200 bg-white p-6 sm:p-7">
+          <h2 class="flex items-center gap-2 text-lg font-bold text-main-blue"><svg aria-hidden="true" class="h-5 w-5 text-main-gold" viewBox="0 0 24 24" fill="none"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="10" r="2.3" stroke="currentColor" stroke-width="1.7"/></svg> Zonă deservită</h2>
+          <p class="mt-3 text-sm leading-relaxed text-gray-600">Iași și împrejurimi: Copou, Tătărași, Păcurari, Nicolina, Dacia, Bucium și comunele limitrofe.</p>
+        </section>
+      </aside>
+    </section>
+  </main>
 </MainLayout>
 
 <!-- TODO: Rewrite this loginc using Astro Actions -->
 <script>
-const form = document.getElementById("contact-form") as HTMLFormElement;
-const formSucces = document.getElementById("form-success") as HTMLElement;
+const form = document.getElementById("contact-form") as HTMLFormElement | null;
+const formSuccess = document.getElementById("form-success") as HTMLElement | null;
+const formError = document.getElementById("form-error") as HTMLElement | null;
 
 interface SignupFormData {
   name: string;
@@ -179,7 +184,7 @@ const validators: ValidatorMap = {
     telefon(value: string) {
         const number = value.trim(); 
         if (!number) return "Vă rugăm introduceți numărul de telefon.";
-        if (number.length < 10 || number.length > 12) return "Vă rugăm introduceți un număr corect de telefon."
+        if (number.replace(/\D/g, "").length < 9 || number.replace(/\D/g, "").length > 15) return "Vă rugăm introduceți un număr corect de telefon."
         return "";
     },
 
@@ -192,8 +197,9 @@ const validators: ValidatorMap = {
 
 function validateField(fieldName : keyof SignupFormData, formData: SignupFormData)
 {
-    const input = document.getElementById(fieldName) as HTMLInputElement;
+    const input = document.getElementById(fieldName) as HTMLInputElement | HTMLTextAreaElement | null;
     const errorText = document.getElementById(fieldName + "Error") as HTMLElement | null;
+    if (!input) return false;
     const message = validators[fieldName](input.value, formData);
 
     if (errorText) 
@@ -201,30 +207,46 @@ function validateField(fieldName : keyof SignupFormData, formData: SignupFormDat
         errorText.textContent = message;
     }
 
+    input.setAttribute("aria-invalid", String(message !== ""));
     return message === "";
 }   
 
-
-form.addEventListener("submit", async (event) => {
+form?.addEventListener("submit", async (event) => {
     event.preventDefault();
 
     const fieldNames = Object.keys(validators);
 
+    const data: SignupFormData = {
+        name: (form.elements.namedItem("name") as HTMLInputElement).value,
+        email: (form.elements.namedItem("email") as HTMLInputElement).value,
+        interes: (form.elements.namedItem("interes") as HTMLSelectElement).value,
+        telefon: (form.elements.namedItem("telefon") as HTMLInputElement).value,
+        detalii: (form.elements.namedItem("detalii") as HTMLTextAreaElement).value,
+    };
     const result = fieldNames.map(fieldName => {
-        return validateField(fieldName as keyof SignupFormData, form.data);
+        return validateField(fieldName as keyof SignupFormData, data);
     });
 
     const isValid = result.every(Boolean);
 
-    if (!isValid) return;
+    const gdpr = document.getElementById("gdpr") as HTMLInputElement;
+    const gdprError = document.getElementById("gdpr-error");
+    gdprError?.classList.toggle("hidden", gdpr.checked);
+    gdpr.setAttribute("aria-invalid", String(!gdpr.checked));
+    if (!isValid || !gdpr.checked) {
+        (form.querySelector('[aria-invalid="true"]') as HTMLElement | null)?.focus();
+        return;
+    }
 
 
     const submitButton = form.querySelector<HTMLButtonElement>('button[type="submit"]');
     
     if (submitButton) {
         submitButton.disabled = true;
+        submitButton.setAttribute("aria-busy", "true");
         submitButton.textContent = 'Se trimite...';
     }
+    formError?.classList.add("hidden");
     
     try {
         const result = await fetch(form.action, {
@@ -235,16 +257,20 @@ form.addEventListener("submit", async (event) => {
 
         if (result.ok) {
 
-            console.log(formSucces);
-            formSucces?.classList.remove("hidden");
+            formSuccess?.classList.remove("hidden");
+            formSuccess?.focus();
+            form.reset();
         }
         else {
             throw new Error("Eroare la trimitere");
         }
-    } 
-    finally {
+    } catch {
+        formError?.classList.remove("hidden");
+        formError?.focus();
+    } finally {
         if (submitButton) {
             submitButton.disabled = false;
+            submitButton.removeAttribute("aria-busy");
             submitButton.textContent = "Transmiteți solicitarea";
         }
     }

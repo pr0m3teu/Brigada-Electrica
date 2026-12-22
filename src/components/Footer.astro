@@ -36,14 +36,14 @@ const year = (new Date().getFullYear()).toString();
     </p>
 
     <div class="flex content-center my-2">
-        <a href={ links.facebook }>
-        <img src={ facebookPng.src } alt="facebook" loading="lazy" class="w-8 mr-1.5">
+        <a href={ links.facebook } aria-label="Brigada Electrică pe Facebook" target="_blank" rel="noopener noreferrer">
+        <img src={ facebookPng.src } alt="" loading="lazy" class="w-8 mr-1.5">
         </a>
-        <a href={ links.instagram }>
-        <img src={ instaPng.src } alt="instagram" loading="lazy" class="w-8 mr-1.5">
+        <a href={ links.instagram } aria-label="Brigada Electrică pe Instagram" target="_blank" rel="noopener noreferrer">
+        <img src={ instaPng.src } alt="" loading="lazy" class="w-8 mr-1.5">
         </a>
-        <a href={ links.tiktok }>
-        <img src={ tiktokPng.src } alt="tiktok" loading="lazy" class="w-8 mr-1.5">
+        <a href={ links.tiktok } aria-label="Brigada Electrică pe TikTok" target="_blank" rel="noopener noreferrer">
+        <img src={ tiktokPng.src } alt="" loading="lazy" class="w-8 mr-1.5">
         </a>
     </div>
     </div>
@@ -54,6 +54,7 @@ const year = (new Date().getFullYear()).toString();
         <ul class="text-main-white">
         <li class="link-rapid"><a id="home-link" href="/"> Acasă </a></li>
         <li class="link-rapid"><a id="servicii-link" href="/servicii"> Servicii </a></li>
+        <li class="link-rapid"><a href="/pachete-smart-home"> Pachete smart home </a></li>
         <li class="link-rapid"><a href="/contact"> Contact </a></li>
         </ul>
     </div>
@@ -69,7 +70,7 @@ const year = (new Date().getFullYear()).toString();
 
         <li class="mb-2 text-main-gray flex content-center">
         <img src={whatsappPng.src} alt="whatsapp" loading="lazy" class="w-6">
-        <a href={links.whatsapp} target="_blank" rel="noopener" class="text-md ml-1.5">Whatsapp</a>
+        <a href={links.whatsapp} target="_blank" rel="noopener noreferrer" class="text-md ml-1.5">WhatsApp</a>
         </li>
 
         <li class="mb-2 text-main-gray flex content-center">

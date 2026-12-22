@@ -24,7 +24,7 @@
     --color-main-gray: #EFF1ED;
     --color-secondary-gray: rgb(120, 136, 159);
     
-    --color-main-gold: #81714B;
+    --color-main-gold: #76633d;
     --color-secondary-gold: #C3B698;
 
     --color-main-yellow: #ffcc00;
@@ -34,9 +34,31 @@
 
 
 @layer base {
+    html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 6rem;
+    }
+
+    body {
+        color: var(--color-main-blue-900);
+        font-family: var(--font-poppins), sans-serif;
+        line-height: 1.65;
+        text-rendering: optimizeLegibility;
+    }
+
     h1, h2, h3, h4 {
         @apply font-montserrat;
+        line-height: 1.15;
     }   
+
+    a, button, input, select, textarea {
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    :focus-visible {
+        outline: 3px solid #d5b66d;
+        outline-offset: 3px;
+    }
 }
 
 
@@ -49,7 +71,7 @@
 @layer components {
     .btn-primary {
         @apply
-        transition-all duration-500 ease-out
+        transition-all duration-200 ease-out
         hover:shadow-xl
         hover:-translate-y-0.5
         active:translate-y-0
@@ -137,8 +159,22 @@
         lg:w-fit
     }
 
+    .content-wrap {
+        @apply mx-auto w-full max-w-7xl;
+    }
+
     .serivicii-description>div {
         @apply
         p-4
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
     }
 }

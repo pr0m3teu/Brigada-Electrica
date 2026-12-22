@@ -1,286 +1,203 @@
 ---
-import "../styles/global.css"
+import MainLayout from "../layouts/MainLayout.astro";
+import "../styles/global.css";
+import { Image } from "astro:assets";
+import panelImage from "../assets/images/services-electrical-panel.webp";
+import installationImage from "../assets/images/services-installation.webp";
+import smartHomeImage from "../assets/images/services-smart-home.webp";
 
-import MainLayout from "../layouts/MainLayout.astro"
-import Trust from "../components/Trust.astro"
-import { Image } from "astro:assets"
-import phonePng from "../assets/png/phone.png"
-import homePng from  "../assets/png/house.png"
-import companyPng from "../assets/png/company.png"
-import boltSvg from "../assets/svg/bolt.svg"
-import lightBulbSvg from "../assets/svg/lighbulb.svg"
+const pageDescription = "Servicii de electrician în Iași: reparații, tablouri și instalații electrice, iluminat și automatizări smart home SONOFF. Vezi cu ce te putem ajuta și cere o ofertă.";
 
-import smarthomePng from  "../assets/png/smart-home-gold.png"
-
-type Serviciu = {
-  image: ImageMetadata,
-  title: string,
-  description: string,
-  href: string
-
-}
-
-const pageDescription = "Servicii complete de electrician în Iași: instalații electrice noi, reparații tablouri electrice, mentenanță și case inteligente. Cere ofertă gratuită.";
-
-const servicii: Serviciu[] = [
+const serviceGroups = [
   {
-    image: homePng,
-    title: "Instalații electrice rezidențiale",
-    description: "Cablare completă, tablouri electrice modernizate și prize/circuite dedicate pentru case și apartamente." ,
-    href: "#instalatii-electrice",
+    id: "reparatii-electrice",
+    number: "01",
+    eyebrow: "Reparații & diagnosticare",
+    title: "Când ceva nu funcționează, găsim cauza.",
+    description: "O siguranță care sare, o priză care nu merge sau o întrerupere repetată poate avea mai multe cauze. Verificăm situația și discutăm soluția înainte să continuăm cu lucrarea.",
+    image: panelImage,
+    imageAlt: "Electrician verificând un tablou electric cu un aparat de măsură",
+    points: ["Diagnosticarea problemelor la prize, întrerupătoare și circuite", "Verificarea tabloului și a protecțiilor", "Remedierea defecțiunilor și înlocuirea componentelor uzate"],
+    link: "tel:+40740543785",
+    action: "Sună pentru o intervenție",
+    dark: false,
   },
   {
-    image: companyPng,
-    title: "Instalații comerciale & industriale",
-    description: "Proiectare și execuție pentru spații comerciale, birouri și hale, cu documentație completă pentru recepție.",
-    href: "#instalatii-electrice",
+    id: "instalatii-electrice",
+    number: "02",
+    eyebrow: "Instalații & tablouri electrice",
+    title: "O bază electrică potrivită locuinței tale.",
+    description: "Pentru construcții noi, renovări sau modernizări, planificăm lucrarea în funcție de spațiu, consum și ce vrei să folosești în fiecare cameră.",
+    image: installationImage,
+    imageAlt: "Electrician testând în siguranță o priză într-o locuință renovată",
+    points: ["Instalații noi și refacerea circuitelor existente", "Tablouri electrice, protecții și circuite dedicate", "Prize, întrerupătoare și corpuri de iluminat", "Lucrări pentru case, apartamente, birouri și spații comerciale"],
+    link: "/contact#contact-form",
+    action: "Discută lucrarea ta",
+    dark: false,
   },
   {
-    image: smarthomePng,
-    title: "Automatizări porți & garaje",
-    description: "Motorizare porți batante și culisante, telecomenzi, control acces de la distanță și integrare cu telefonul.",
-    href: "#case-inteligente",
+    id: "case-inteligente",
+    number: "03",
+    eyebrow: "Smart home cu SONOFF",
+    title: "Mai mult confort, prin automatizări care au sens.",
+    description: "Începem cu rutina ta: lumini, senzori sau scenarii de plecare și întoarcere. Alegem dispozitivele potrivite locuinței și îți arătăm cum folosești sistemul.",
+    image: smartHomeImage,
+    imageAlt: "Locuință cu iluminat automatizat și senzor de prezență la intrare",
+    points: ["Control și automatizare pentru iluminat și prize", "Senzori pentru mișcare, uși, ferestre și scurgeri de apă", "Scenarii și configurare pentru dispozitive compatibile", "Posibilitatea de a începe cu o cameră și extinde ulterior"],
+    link: "/pachete-smart-home",
+    action: "Vezi pachetele Smart Home",
+    dark: true,
   },
-  {
-    image: smarthomePng,
-    title: "Case inteligente (Smart Home)",
-    description: "Iluminat, termostate, senzori de securitate și electrocasnice controlate dintr-o singură aplicație.",
-    href: "#case-inteligente",
-  },
-  {
-    image: boltSvg,
-    title: "Reparații & depanări",
-    description: "Localizare rapidă a defectelor, intervenții la scurtcircuite, întreruperi de curent și defecțiuni de tablou.",
-    href: "#instalatii-electrice",
-  },
-  {
-    image: lightBulbSvg,
-    title: "Mentenanță periodică",
-    description: "Contracte de mentenanță pentru case și firme: verificări, revizii și rapoarte de conformitate.",
-    href: "#instalatii-electrice",
-  },
-]
+];
 
+const otherServices = [
+  { title: "Iluminat interior și exterior", copy: "Montaj și înlocuire corpuri de iluminat, aplice, lustre și soluții LED." },
+  { title: "Porți și garaje", copy: "Automatizări și control pentru acces, în funcție de sistemul existent și de echipamentele alese." },
+  { title: "Mentenanță", copy: "Verificări și lucrări de întreținere pentru locuințe și spații de lucru." },
+];
+
+const faqs = [
+  { question: "Cum primesc o ofertă pentru lucrare?", answer: "Trimite-ne o descriere scurtă și, dacă poți, fotografii ale zonei sau echipamentului. Discutăm ce presupune lucrarea și stabilim pașii următori înainte de intervenție." },
+  { question: "Puteți verifica o problemă înainte să aleg o soluție?", answer: "Da. Pentru defecțiuni, este important să înțelegem cauza înainte de a recomanda înlocuiri sau modificări. Sună-ne și descrie ce observi." },
+  { question: "Automatizările smart necesită renovare?", answer: "Nu întotdeauna. Depinde de instalația actuală și de dispozitivele potrivite. Verificăm compatibilitatea și îți prezentăm opțiunile înainte de instalare." },
+  { question: "Trebuie să cumpăr echipamentele smart înainte?", answer: "Nu. Spune-ne ce funcții te interesează și ce echipamente ai deja. Putem recomanda o configurație compatibilă și discutăm costurile înainte de achiziție sau instalare." },
+];
 ---
 
 <MainLayout pageDescription={pageDescription}>
-    <title slot="title">Brigada Electrică - Servicii</title>
+  <title slot="title">Servicii Electrice & Smart Home în Iași | Brigada Electrică</title>
 
-    <section id="servicii-title" 
-        class="scroll-mt-20 px-6 text-center pt-24 pb-20 space-y-6 min-h-[45vh]
-        lg:px-12  bg-[url(../assets/jpg/bg.jpg)] 
-        bg-main-blue bg-center bg-cover bg-blend-overlay">
-
-        <p class="text-main-blue-400 font-semibold text-sm uppercase  mb-4 animation-fade-in duration-300">
-            Servicii
-        </p>
-        <h1 class="font-bold text-main-white section-header-size mb-6 scroll-mt-16 lg:leading-18">
-          Instalații electrice sigure. <br>Soluții smart pentru casa ta.
-        </h1>
-        <p class="font-semibold text-lg md:text-xl lg:text-2xl text-main-blue-400 mb-8">
-          De la reparații urgente și tablouri electrice până la automatizări smart home. <br class="hidden lg:block"> Intervenim rapid în Iași și împrejurimi.
-        </p>
-    </section>
-
-    <Trust/>
-
-    <section class="bg-main-blue px-6 lg:px-16 py-8 text-main-white">
-      <p class="uppercase text-secondary-blue text-center lg:text-left font-light lg:text-sm mb-3">Ce facem</p>
-      <h2 class="font-semibold text-3xl mb-10">Servicii complete, de la un capăt de cablu la o casă întreagă</h2>
-
-      <div class="grid lg:grid-cols-3 gap-8 lg:gap-4">
-        {
-          servicii.map((serviciu) => (
-            <div class="group px-6 py-4 rounded-xl relative duration-50 transition-all border
-             border-main-blue hover:-translate-y-1 hover:border-main-gold hover:bg-main-blue-800/60">
-              <Image src={serviciu.image} width={32} loading="lazy" alt="smart-home" class="mb-3 "/>
-              <p class="font-medium text-xl mb-2">{ serviciu.title }</p>
-              <p class="text-gray-300">{ serviciu.description }</p>
-              <a href={serviciu.href} class="inline-flex items-center gap-1 text-main-gold text-sm font-medium mt-4 lg:opacity-0 group-hover:opacity-100 transition-opacity">
-                Află mai multe
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-              </a>
-            </div>
-            
-            ))
-        }
-      </div>
-
-    </section>
-
-    <main id="serivicii-description" class="my-10  bg-main-white rounded-2xl">
-      
-      <div class="servici-section bg-main-white">
-        <h3 class="servici-title">Urgențe Electrice</h3>
-        <p class="servici-description">
-          O problemă electrică nu așteaptă un program de lucru. 
-          Venim rapid pentru orice situație care îți pune în pericol siguranța sau afacerea
-        </p>
-
-        <ul>
-          <li class="servici-problem">
-            <span class="font-medium text-main-gold">-</span> Pene de curent și scurtcircuite
-          </li>
-          <li class="servici-problem">
-            <span class="font-medium text-main-gold">-</span> Miros de ars sau scântei la prize/tablou
-          </li>
-          <li class="servici-problem">
-            <span class="font-medium text-main-gold">-</span> Depanare rapidă la domiciliu sau sediu firmă
-          </li>
-          <li class="servici-problem">
-            <span class="font-medium text-main-gold">-</span> Evaluare gratuită a cauzei defecțiunii
-          </li>
-        </ul>
-        <a href="tel:+40740543785" class="servici-cta bg-main-blue-800 hover:bg-main-blue-700">Sună pentru urgențe →</a>
-      </div>
-    
-      <div id="instalatii-electrice" class="scroll-m-16 bg-[#EEEFEA] servici-section">
-        <h3 class="servici-title">Instalații Electrice Complete</h3>
-        <p class="servici-description">
-          Realizăm instalația electrică de la zero sau o modernizăm complet, 
-          cu materiale de calitate și respectarea normativelor în vigoare.
-        </p>
-
-        <ul>
-          <li class="servici-problem">
-            <span class="font-medium text-main-gold">-</span> Case noi și extinderi
-          </li>
-          <li class="servici-problem">
-            <span class="font-medium text-main-gold">-</span> Renovări complete de instalație
-          </li>
-          <li class="servici-problem">
-            <span class="font-medium text-main-gold">-</span> Spații comerciale și birouri
-          </li>
-        </ul>
-        <a href="tel:+40740543785" class="servici-cta bg-main-gold hover:opacity-95">Cere ofertă gratuită →</a>
-      </div>
-      
-      <div class="servici-section">
-        <h3 class="servici-title">Tablouri Electrice și Protecție</h3>
-        <p class="servici-description">
-          Un tablou electric modern e prima linie de apărare a locuinței tale. 
-          Îl actualizăm astfel încât să facă față consumului actual, în siguranță.
-        </p>
-
-        <ul>
-          <li class="servici-problem">
-            <span class="font-medium text-main-gold">-</span> Modernizare și extindere tablou
-          </li>
-          <li class="servici-problem">
-            <span class="font-medium text-main-gold">-</span> Siguranțe automate și diferențiale
-          </li>
-          <li class="servici-problem">
-            <span class="font-medium text-main-gold">-</span> Împământare conformă normativelor
-          </li>
-          <li class="servici-problem">
-            <span class="font-medium text-main-gold">-</span> Protecție la supratensiune
-          </li>
-        </ul>
-        <a href="tel:+40740543785" class="servici-cta bg-main-blue-800 hover:bg-main-blue-700">Sună pentru urgențe →</a>
-      </div>
-
-      <div id="case-inteligente" class="scroll-m-16 servici-section bg-main-blue-800">
-        <h3 class="servici-title text-main-white">Case Inteligente</h3>
-        <p class="servici-description text-gray-300">
-          Transformăm locuința ta într-un spațiu inteligent: 
-          lumini, prize, senzori și climatizare controlate de pe telefon sau prin comenzi vocale.
-        </p>
-
-        <ul class="text-main-white">
-          <li class="servici-problem text-main-white">
-            <span class="font-medium text-main-gold">-</span> Automatizare iluminat și prize
-          </li>
-          <li class="servici-problem text-main-white">
-            <span class="font-medium text-main-gold">-</span> Senzori de mișcare, fum și inundație
-          </li>
-          <li class="servici-problem text-main-white">
-            <span class="font-medium text-main-gold">-</span> Control centralizat din aplicație
-          </li>
-          <li class="servici-problem text-main-white">
-            <span class="font-medium text-main-gold">-</span> Compatibil cu sisteme existente
-          </li>
-        </ul>
-        <a href="tel:+40740543785" class="servici-cta bg-main-gold">Transformă-ți casa →</a>
-      </div>
-
-      <div class="servici-section">
-        <h3 class="servici-title">Iluminat Rezidențial și Comercial</h3>
-        <p class="servici-description">
-          Un iluminat bine gândit schimbă complet felul în care se simte un spațiu — și reduce factura la curent
-        </p>
-
-        <ul>
-          <li class="servici-problem">
-            <span class="font-medium text-main-gold">-</span> Iluminat LED eficient energetic
-          </li>
-          <li class="servici-problem">
-            <span class="font-medium text-main-gold">-</span> Iluminat exterior și de curte
-          </li>
-          <li class="servici-problem">
-            <span class="font-medium text-main-gold">-</span> Amenajări pentru spații comerciale
-          </li>
-        </ul>
-        <a href="tel:+40740543785" class="servici-cta bg-main-blue-800 hover:bg-main-blue-700">Sună pentru urgențe →</a>
-      </div>
-    </main>
-
-    <include src="partials/de-ce-noi.html"></include>
-
-
-    <section id="proces" class="bg-main-white text-main-blue-800 py-20 md:py-24 max-w-7xl mx-auto px-5 md:px-8">
-      <h2 class=" font-bold text-3xl md:text-4xl mb-14 max-w-xl">
-        Cum decurge o lucrare, pas cu pas
-      </h2>
-
-      <div class="grid md:grid-cols-4 gap-8 md:gap-2">
-        <div class="md:pr-6 relative">
-          <span class="font-mono text-main-gold text-sm">01</span>
-          <h3 class="font-poppinss font-semibold text-lg mt-2 mb-2">Ne contactezi</h3>
-          <p class="text-ink-soft text-sm leading-relaxed">Suni sau completezi formularul de pe site, descriind problema sau proiectul.</p>
+  <main>
+    <section class="bg-main-blue-950 text-white">
+      <div class="content-wrap grid items-center gap-10 px-5 py-14 sm:px-8 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14 lg:px-12 lg:py-20">
+        <div>
+          <p class="mb-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-medium text-main-blue-100"><span class="h-2 w-2 rounded-full bg-secondary-gold"></span>Servicii electrice și automatizări smart</p>
+          <h1 class="text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl">Lucrări electrice făcute cu grijă. <span class="text-secondary-gold">Soluții explicate clar.</span></h1>
+          <p class="mt-6 max-w-xl text-lg leading-relaxed text-gray-300">De la o defecțiune care te îngrijorează la o instalație nouă sau o casă mai inteligentă — alegem următorul pas împreună.</p>
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+            <a href="tel:+40740543785" class="inline-flex min-h-14 items-center justify-center rounded-xl bg-main-gold px-6 py-3.5 font-semibold text-white transition hover:bg-secondary-gold">Sună: 0740 543 785</a>
+            <a href="/contact#contact-form" class="inline-flex min-h-14 items-center justify-center rounded-xl border border-white/25 px-6 py-3.5 font-semibold text-white transition hover:bg-white/10">Cere o ofertă</a>
+          </div>
+          <p class="mt-5 text-sm text-gray-400">Preferi să scrii? <a class="font-semibold text-green-300 underline underline-offset-4" href="https://wa.me/40740543785?text=Bun%C4%83%20ziua%2C%20a%C8%99%20dori%20detalii%20despre%20serviciile%20electrice." target="_blank" rel="noopener noreferrer">Continuă pe WhatsApp</a></p>
         </div>
-        
-       <div class="md:px-6 relative">
-          <span class="font-mono text-main-gold text-sm">02</span>
-          <h3 class="font-poppins font-semibold text-lg mt-2 mb-2">Programăm intervenția</h3>
-          <p class="text-ink-soft text-sm leading-relaxed">Stabilim o dată sau, pentru urgențe, ne deplasăm în cel mai scurt timp.</p>
-        </div>
-        
-        <div class="md:px-6 relative">
-          <span class="font-mono text-main-gold text-sm">03</span>
-          <h3 class="font-poppins font-semibold text-lg mt-2 mb-2">Executăm lucrarea</h3>
-          <p class="text-ink-soft text-sm leading-relaxed">Lucrăm curat, respectăm oferta stabilită și te ținem la curent.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Last section -->
-    <section id="last-section" class="bg-linear-to-r from-main-blue-500 to-main-blue-700 text-main-white flex items-center justify-center flex-col px-6 py-20 space-y-6 lg:px-10 scroll-m-20">
-      <h2 class="text-center font-semibold max-w-5xl section-header-size mb-6">Ai o problemă electrică sau un proiect în minte?</h2>
-      <p class="text-2xl text-center mb-8">
-        Trimite-ne detalii despre situația ta și îți recomandăm soluția potrivită. <br>
-        Intervenim pentru reparații, instalații electrice și soluții smart home în Iași.
-      </p>
-    
-      <div class="w-[80%] flex flex-col justify-center lg:flex-row gap-3 mt-8">
-          <button class="text-main-white bg-main-gold 
-              py-2 px-1.5 text-md lg:py-3 lg:px-3 lg:text-xl rounded-2xl 
-              flex items-center justify-center 
-              cursor-pointer md:w-fit btn-primary border-main-white border-2"
-              onclick="window.location.href='tel:+40740543785'">
-
-              <Image src={phonePng} alt="telefon icon" class="w-4.5 md:w-6"/>
-              <span class="ml-1 lg:ml-1.5 font-semibold">0740 543 785</span>      
-          </button>
-          <!-- TODO: Fix animation color change and what not -->
-          <div class="flex items-center justify-center btn-primary">
-            <a href="https://wa.me/40740543785" 
-            class="h-full w-full inline-flex justify-center items-center gap-1 px-2 py-2 lg:px-4 lg:py-2 border-2 text-md lg:text-xl
-                bg-green-600 text-main-white font-semibold rounded-2xl hover:bg-green-500 transition-colors">
-              <i class="not-md:hidden fa-brands fa-whatsapp text-md lg:text-xl"></i>
-              WhatsApp
-            </a>
+        <div class="relative">
+          <div class="absolute -inset-3 rotate-2 rounded-[1.75rem] border border-white/10 bg-white/[0.03]"></div>
+          <div class="relative overflow-hidden rounded-[1.5rem] shadow-2xl">
+            <Image src={panelImage} alt="Electrician inspectând cu atenție tabloul electric al unei locuințe" fetchpriority="high" class="aspect-[4/3] w-full object-cover object-[62%_center]" />
+            <div class="absolute inset-0 bg-gradient-to-t from-main-blue-950/85 via-transparent to-transparent"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-6 sm:p-8"><p class="text-xs font-bold uppercase tracking-[0.18em] text-secondary-gold">Brigada Electrică</p><p class="mt-2 max-w-md text-2xl font-semibold leading-tight sm:text-3xl">Înțelegi lucrarea. Știi ce urmează.</p></div>
           </div>
         </div>
+      </div>
     </section>
-    
+
+    <section class="border-b border-slate-200 bg-white">
+      <div class="content-wrap grid gap-3 px-5 py-5 sm:grid-cols-2 sm:px-8 lg:grid-cols-4 lg:px-12">
+        <a href="#reparatii-electrice" class="flex min-h-12 items-center justify-between rounded-xl bg-slate-50 px-4 py-3 font-semibold text-main-blue transition hover:bg-main-blue-50">Reparații <span aria-hidden="true">↘</span></a>
+        <a href="#instalatii-electrice" class="flex min-h-12 items-center justify-between rounded-xl bg-slate-50 px-4 py-3 font-semibold text-main-blue transition hover:bg-main-blue-50">Instalații & tablouri <span aria-hidden="true">↘</span></a>
+        <a href="#case-inteligente" class="flex min-h-12 items-center justify-between rounded-xl bg-slate-50 px-4 py-3 font-semibold text-main-blue transition hover:bg-main-blue-50">Smart home <span aria-hidden="true">↘</span></a>
+        <a href="#alte-servicii" class="flex min-h-12 items-center justify-between rounded-xl bg-slate-50 px-4 py-3 font-semibold text-main-blue transition hover:bg-main-blue-50">Alte servicii <span aria-hidden="true">↘</span></a>
+      </div>
+    </section>
+
+    <section class="content-wrap px-5 py-16 sm:px-8 lg:px-12 lg:py-24">
+      <div class="mb-10 max-w-3xl lg:mb-14">
+        <p class="mb-3 text-sm font-bold uppercase tracking-[0.18em] text-main-gold">Servicii, pe înțeles</p>
+        <h2 class="text-3xl font-bold tracking-tight text-main-blue sm:text-4xl lg:text-5xl">Alege ce se potrivește casei sau proiectului tău.</h2>
+        <p class="mt-4 text-lg leading-relaxed text-gray-600">Nu ești sigur de unde vine problema sau ce echipament îți trebuie? Povestește-ne situația — te ajutăm să o clarifici.</p>
+      </div>
+      <div class="space-y-8 lg:space-y-12">
+        {serviceGroups.map((service, index) => (
+          <article id={service.id} class:list={["scroll-mt-24 overflow-hidden rounded-3xl border shadow-sm", service.dark ? "border-main-blue bg-main-blue text-white" : "border-slate-200 bg-white text-main-blue"]}>
+            <div class:list={["grid lg:grid-cols-2", index % 2 === 1 ? "" : ""]}>
+              <div class:list={["relative min-h-64 sm:min-h-80 lg:min-h-[470px]", index === 1 ? "lg:order-2" : ""]}>
+                <Image src={service.image} alt={service.imageAlt} loading="lazy" class="absolute inset-0 h-full w-full object-cover" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent lg:bg-gradient-to-r lg:from-black/15 lg:to-transparent"></div>
+                <span class="absolute left-5 top-5 rounded-full border border-white/50 bg-black/30 px-4 py-2 text-sm font-semibold text-white backdrop-blur-sm">Serviciul {service.number}</span>
+              </div>
+              <div class:list={["flex flex-col justify-center p-6 sm:p-9 lg:p-12", service.dark ? "bg-main-blue" : "bg-white", index === 1 ? "lg:order-1" : ""]}>
+                <p class:list={["text-sm font-bold uppercase tracking-[0.16em]", service.dark ? "text-secondary-gold" : "text-main-gold"]}>{service.eyebrow}</p>
+                <h3 class="mt-3 text-3xl font-bold leading-tight sm:text-4xl">{service.title}</h3>
+                <p class:list={["mt-4 leading-relaxed", service.dark ? "text-gray-300" : "text-gray-600"]}>{service.description}</p>
+                <ul class="mt-6 space-y-3">
+                  {service.points.map((point) => (
+                    <li class:list={["flex gap-3 text-sm leading-relaxed", service.dark ? "text-gray-200" : "text-gray-700"]}><span class:list={["mt-0.5", service.dark ? "text-secondary-gold" : "text-main-gold"]} aria-hidden="true">✓</span><span>{point}</span></li>
+                  ))}
+                </ul>
+                <a href={service.link} class:list={["mt-8 inline-flex min-h-12 w-fit items-center justify-center gap-2 rounded-xl px-5 py-3 font-semibold transition", service.dark ? "bg-main-gold text-white hover:bg-secondary-gold" : "bg-main-blue text-white hover:bg-main-blue-700"]}>{service.action}<span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section id="urgente" class="bg-[#fff8ed] px-5 py-12 sm:px-8 lg:py-16">
+      <div class="content-wrap flex flex-col gap-6 rounded-2xl border border-amber-200 bg-white p-6 shadow-sm sm:p-8 lg:flex-row lg:items-center lg:justify-between">
+        <div class="max-w-2xl">
+          <p class="text-sm font-bold uppercase tracking-[0.16em] text-amber-800">Ai observat ceva neobișnuit?</p>
+          <h2 class="mt-2 text-2xl font-bold text-main-blue sm:text-3xl">Miros de ars, scântei sau o priză care se încălzește?</h2>
+          <p class="mt-3 leading-relaxed text-gray-600">Descrie-ne ce se întâmplă și unde. Nu manipula instalația dacă nu e sigur să o faci; discutăm situația și stabilim cum procedăm.</p>
+        </div>
+        <a href="tel:+40740543785" class="inline-flex min-h-14 shrink-0 items-center justify-center rounded-xl bg-main-gold px-6 py-3.5 font-semibold text-white transition hover:bg-secondary-gold">Sună acum: 0740 543 785</a>
+      </div>
+    </section>
+
+    <section id="alte-servicii" class="content-wrap px-5 py-16 sm:px-8 lg:px-12 lg:py-20">
+      <div class="mb-9 max-w-2xl">
+        <p class="mb-3 text-sm font-bold uppercase tracking-[0.18em] text-main-gold">Și alte lucrări</p>
+        <h2 class="text-3xl font-bold text-main-blue sm:text-4xl">Mai multe moduri de a face spațiul să funcționeze mai bine.</h2>
+      </div>
+      <div class="grid gap-4 md:grid-cols-3">
+        {otherServices.map((service, index) => (
+          <article class="rounded-2xl border border-slate-200 bg-white p-6 transition hover:border-main-gold/50 hover:shadow-lg">
+            <span class="font-mono text-sm font-bold text-main-gold">0{index + 4}</span>
+            <h3 class="mt-4 text-xl font-bold text-main-blue">{service.title}</h3>
+            <p class="mt-3 text-sm leading-relaxed text-gray-600">{service.copy}</p>
+            <a href="/contact#contact-form" class="mt-5 inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-main-blue underline decoration-main-gold/60 underline-offset-4">Întreabă-ne despre lucrare <span aria-hidden="true">→</span></a>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="bg-main-blue-50 px-5 py-16 sm:px-8 lg:py-20">
+      <div class="content-wrap grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+        <div>
+          <p class="mb-3 text-sm font-bold uppercase tracking-[0.18em] text-main-gold">Cum decurge</p>
+          <h2 class="text-3xl font-bold text-main-blue sm:text-4xl">Știi ce urmează, de la primul mesaj.</h2>
+          <p class="mt-4 leading-relaxed text-gray-600">Îți explicăm pașii și discutăm soluția înainte de lucrare, ca să poți decide informat.</p>
+          <a href="/contact#contact-form" class="mt-7 inline-flex min-h-12 items-center justify-center rounded-xl bg-main-blue px-5 py-3 font-semibold text-white transition hover:bg-main-blue-700">Descrie-ne proiectul</a>
+        </div>
+        <ol class="grid gap-4 sm:grid-cols-3">
+          <li class="rounded-2xl bg-white p-5 shadow-sm"><span class="font-mono text-sm font-bold text-main-gold">01</span><h3 class="mt-4 font-bold text-main-blue">Ne contactezi</h3><p class="mt-2 text-sm leading-relaxed text-gray-600">Ne spui ce ai observat sau ce vrei să realizezi.</p></li>
+          <li class="rounded-2xl bg-white p-5 shadow-sm"><span class="font-mono text-sm font-bold text-main-gold">02</span><h3 class="mt-4 font-bold text-main-blue">Clarificăm lucrarea</h3><p class="mt-2 text-sm leading-relaxed text-gray-600">Discutăm opțiunile și stabilim ce presupune intervenția.</p></li>
+          <li class="rounded-2xl bg-white p-5 shadow-sm"><span class="font-mono text-sm font-bold text-main-gold">03</span><h3 class="mt-4 font-bold text-main-blue">Executăm și explicăm</h3><p class="mt-2 text-sm leading-relaxed text-gray-600">Facem lucrarea agreată și îți arătăm rezultatul.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="content-wrap px-5 py-16 sm:px-8 lg:px-12 lg:py-20">
+      <div class="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+        <div><p class="mb-3 text-sm font-bold uppercase tracking-[0.18em] text-main-gold">Întrebări frecvente</p><h2 class="text-3xl font-bold text-main-blue sm:text-4xl">Vrei să afli mai multe înainte să ne suni?</h2><p class="mt-4 leading-relaxed text-gray-600">Scrie-ne dacă ai o întrebare specifică. Îți răspundem cu informații despre lucrarea ta.</p></div>
+        <div class="divide-y divide-slate-200 border-y border-slate-200">
+          {faqs.map((faq) => (
+            <details class="group py-5"><summary class="flex cursor-pointer list-none items-center justify-between gap-5 font-semibold text-main-blue focus-visible:outline-offset-4">{faq.question}<span aria-hidden="true" class="text-xl text-main-gold transition-transform group-open:rotate-45">+</span></summary><p class="mt-3 pr-8 text-sm leading-relaxed text-gray-600">{faq.answer}</p></details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-main-blue-950 px-5 py-16 text-center text-white sm:px-8 lg:py-20">
+      <div class="mx-auto max-w-4xl">
+        <p class="text-sm font-bold uppercase tracking-[0.18em] text-secondary-gold">Hai să discutăm</p>
+        <h2 class="mt-4 text-3xl font-bold sm:text-4xl lg:text-5xl">Ai o lucrare în plan sau o problemă de rezolvat?</h2>
+        <p class="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-gray-300">Spune-ne ce ai nevoie și primești un răspuns clar despre următorul pas.</p>
+        <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+          <a href="tel:+40740543785" class="inline-flex min-h-14 items-center justify-center rounded-xl bg-main-gold px-7 py-3.5 font-semibold text-white transition hover:bg-secondary-gold">Sună: 0740 543 785</a>
+          <a href="/contact#contact-form" class="inline-flex min-h-14 items-center justify-center rounded-xl border border-white/25 px-7 py-3.5 font-semibold text-white transition hover:bg-white/10">Cere o ofertă</a>
+        </div>
+        <a href="https://wa.me/40740543785?text=Bun%C4%83%20ziua%2C%20a%C8%99%20dori%20s%C4%83%20discut%20despre%20o%20lucrare%20electric%C4%83." target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex min-h-11 items-center justify-center px-4 font-semibold text-green-300 underline decoration-green-300/50 underline-offset-4 hover:text-green-200">Scrie-ne pe WhatsApp</a>
+      </div>
+    </section>
+  </main>
 </MainLayout>
