@@ -3,16 +3,16 @@ import MainLayout from "../layouts/MainLayout.astro";
 import Trust from "../components/Trust.astro";
 import "../styles/global.css";
 
-const description = "Pachete de automatizări smart home în Iași: iluminat, senzori de mișcare, uși, ferestre și protecție la scurgeri. Proiectare, instalare și configurare cu echipamente SONOFF. Cere o recomandare.";
+const description = "Automatizări smart home în Iași, potrivite locuinței și bugetului tău. De la iluminat și senzori accesibili la sisteme premium integrate. Proiectare, instalare și configurare.";
 
 const packages = [
   {
     id: "iluminat-smart",
     number: "01",
-    name: "Lumină în ritmul tău",
-    label: "Pachetul de început",
-    summary: "Un singur gest pentru atmosfera potrivită, în loc de întrerupătoare și drumuri prin casă.",
-    bestFor: "Apartamente și camere în care vrei mai mult confort, fără o renovare completă.",
+    name: "Start inteligent",
+    label: "Buget accesibil",
+    summary: "Începe cu funcția care ți-ar face viața mai ușoară, într-o singură cameră sau zonă.",
+    bestFor: "Primul pas în smart home, cu echipare de bază și o investiție atent controlată.",
     benefits: [
       "Aprinzi și stingi luminile din telefon sau prin comenzi vocale, unde configurația permite",
       "Programezi luminile pentru dimineață, seară sau când pleci de acasă",
@@ -23,10 +23,10 @@ const packages = [
   {
     id: "confort-inteligent",
     number: "02",
-    name: "Confort care se adaptează",
-    label: "Cel mai ales",
-    summary: "Casa răspunde la mișcare, program și obiceiurile familiei, fără să verifici fiecare cameră.",
-    bestFor: "Familii care vor iluminat automat și control mai simplu în zonele folosite zilnic.",
+    name: "Confort în mai multe zone",
+    label: "Nivel echilibrat",
+    summary: "Leagă iluminatul și senzorii în scenarii utile pentru camerele și rutinele folosite cel mai des.",
+    bestFor: "Familii care vor funcții smart în mai multe încăperi, cu loc pentru extindere.",
     benefits: [
       "Aprindere automată a luminii în zonele de trecere, în funcție de scenariul stabilit",
       "Oprirea luminilor sau a prizelor selectate când pleci ori la ora de culcare",
@@ -37,10 +37,10 @@ const packages = [
   {
     id: "casa-protejata",
     number: "03",
-    name: "Casă conectată și protejată",
-    label: "Mai mult control",
-    summary: "Combină confortul de zi cu zi cu notificări și automatizări pentru situațiile pe care vrei să le observi la timp.",
-    bestFor: "Locuințe cu mai multe camere, copii, animale sau perioade în care casa rămâne goală.",
+    name: "Sistem smart integrat",
+    label: "Nivel premium",
+    summary: "Combină mai multe tipuri de echipamente, senzori și scenarii într-o experiență unitară.",
+    bestFor: "Locuințe unde se dorește control extins, echipamente premium și automatizări în mai multe zone.",
     benefits: [
       "Senzori pentru uși și ferestre, mișcare, temperatură sau scurgeri de apă, după necesități",
       "Notificări și acțiuni automate configurate în funcție de dispozitivele compatibile",
@@ -57,7 +57,7 @@ const faqs = [
   },
   {
     question: "Ce echipamente sunt incluse și cât costă?",
-    answer: "Pachetele sunt puncte de pornire, nu liste fixe de produse. Stabilim echipamentele și costul după ce înțelegem locuința, funcțiile dorite și compatibilitatea instalației.",
+    answer: "Lucrăm cu opțiuni pentru bugete diferite, de la echipamente de bază pentru una sau două funcții la dispozitive premium și sisteme extinse. Pachetele sunt puncte de pornire, nu liste fixe de produse; stabilim echipamentele și costul după ce discutăm bugetul, locuința și funcțiile dorite.",
   },
   {
     question: "Pot începe cu o cameră și să extind mai târziu?",
@@ -71,13 +71,13 @@ const faqs = [
 ---
 
 <MainLayout pageDescription={description}>
-  <title slot="title">Pachete Smart Home SONOFF în Iași | Brigada Electrică</title>
+  <title slot="title">Pachete Smart Home pentru Bugete Diferite | Brigada Electrică Iași</title>
 
   <section class="relative isolate overflow-hidden bg-main-blue-950 px-5 py-16 text-center text-main-white sm:py-20 lg:px-12 lg:py-24">
     <div class="absolute inset-0 -z-10 bg-[url(../assets/jpg/bg.jpg)] bg-cover bg-center opacity-20"></div>
-    <p class="mx-auto mb-4 w-fit rounded-full border border-main-gold/70 bg-main-gold/20 px-4 py-1 text-sm font-semibold text-secondary-gold">Automatizări cu echipamente SONOFF</p>
-    <h1 class="mx-auto max-w-5xl text-4xl font-bold leading-tight md:text-5xl lg:text-6xl">Mai mult confort acasă.<br class="hidden sm:block" /> Mai puține lucruri de făcut.</h1>
-    <p class="mx-auto mt-6 max-w-3xl text-lg text-main-blue-100 md:text-xl">Lumini care te întâmpină, senzori care au grijă de detalii și scenarii care fac rutina mai simplă. Începem cu ce contează pentru tine și construim pas cu pas.</p>
+    <p class="mx-auto mb-4 w-fit rounded-full border border-main-gold/70 bg-main-gold/20 px-4 py-1 text-sm font-semibold text-secondary-gold">Smart home, pe măsura locuinței și a bugetului tău</p>
+    <h1 class="mx-auto max-w-5xl text-4xl font-bold leading-tight md:text-5xl lg:text-6xl">Mai mult confort acasă.<br class="hidden sm:block" /> De la simplu la premium.</h1>
+    <p class="mx-auto mt-6 max-w-3xl text-lg text-main-blue-100 md:text-xl">Începe cu o lumină sau un senzor, ori planifică un sistem conectat în toată casa. Alegem împreună echipamentele și funcțiile potrivite pentru prioritățile tale.</p>
     <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
       <a href="#pachete" class="inline-flex min-h-12 items-center justify-center rounded-xl bg-main-gold px-6 py-3 font-semibold text-white transition hover:bg-secondary-gold">Descoperă pachetele</a>
       <a href="https://wa.me/40740543785?text=Bun%C4%83%20ziua%2C%20a%C8%99%20dori%20s%C4%83%20discut%C4%83m%20despre%20un%20pachet%20smart%20home." target="_blank" rel="noopener noreferrer" class="inline-flex min-h-12 items-center justify-center rounded-xl border border-green-300 px-6 py-3 font-semibold text-green-200 transition hover:bg-green-800">Hai să vorbim pe WhatsApp</a>
@@ -91,7 +91,7 @@ const faqs = [
     <div class="mx-auto mb-10 max-w-3xl text-center">
       <p class="mb-3 text-sm font-bold uppercase tracking-[0.16em] text-main-gold">Alege de unde începi</p>
       <h2 class="text-3xl font-bold text-main-blue md:text-4xl">Trei moduri de a face casa mai inteligentă</h2>
-      <p class="mt-4 text-lg text-gray-600">Nu ai nevoie să automatizezi totul din prima. Alege ce ți-ar face viața mai ușoară, iar noi îți recomandăm componentele și scenariile potrivite.</p>
+      <p class="mt-4 text-lg text-gray-600">Nu trebuie să automatizezi totul din prima și nici să alegi echipamente premium pentru fiecare funcție. Poți începe modest, poți echilibra investiția pe mai multe camere sau poți alege o configurație premium, extinsă.</p>
     </div>
 
     <div class="grid gap-6 lg:grid-cols-3 lg:items-stretch">
@@ -120,7 +120,38 @@ const faqs = [
         </article>
       ))}
     </div>
-    <p class="mx-auto mt-7 max-w-3xl text-center text-sm text-gray-500">Prețul și echipamentele se stabilesc după o scurtă discuție și verificarea condițiilor din locuință. Primești o recomandare clară înainte de instalare.</p>
+    <p class="mx-auto mt-7 max-w-3xl text-center text-sm text-gray-500">Nu impunem un pachet minim. Prețul și echipamentele se stabilesc după bugetul tău, condițiile locuinței și nivelul de automatizare dorit. Primești o recomandare clară înainte de instalare.</p>
+  </section>
+
+  <section class="bg-main-blue-50 px-5 py-16 md:px-8 lg:py-20">
+    <div class="content-wrap">
+      <div class="mx-auto mb-10 max-w-3xl text-center">
+        <p class="mb-3 text-sm font-bold uppercase tracking-[0.16em] text-main-gold">Crește odată cu nevoile tale</p>
+        <h2 class="text-3xl font-bold text-main-blue md:text-4xl">Poți construi sistemul în etape.</h2>
+        <p class="mt-4 text-gray-600">Începi cu o problemă concretă și adaugi funcții când e momentul potrivit. Nu e nevoie să echipezi toată casa din prima.</p>
+      </div>
+      <ol class="grid gap-4 md:grid-cols-3">
+        <li class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-7">
+          <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-main-blue text-sm font-bold text-white">1</span>
+          <p class="mt-5 text-xs font-bold uppercase tracking-wide text-main-gold">Punctul de pornire</p>
+          <h3 class="mt-2 text-xl font-bold text-main-blue">Rezolvă o prioritate</h3>
+          <p class="mt-3 text-sm leading-relaxed text-gray-600">De exemplu, automatizează lumina de pe hol sau adaugă un senzor de apă lângă mașina de spălat.</p>
+        </li>
+        <li class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-7">
+          <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-main-blue text-sm font-bold text-white">2</span>
+          <p class="mt-5 text-xs font-bold uppercase tracking-wide text-main-gold">Următorul pas</p>
+          <h3 class="mt-2 text-xl font-bold text-main-blue">Adaugă ce folosești zilnic</h3>
+          <p class="mt-3 text-sm leading-relaxed text-gray-600">Extinde controlul către living, dormitor sau alte zone și leagă luminile și senzorii în scene practice.</p>
+        </li>
+        <li class="rounded-2xl border border-main-gold/40 bg-main-blue p-6 text-white shadow-sm sm:p-7">
+          <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-main-gold text-sm font-bold text-white">3</span>
+          <p class="mt-5 text-xs font-bold uppercase tracking-wide text-secondary-gold">Când ești pregătit</p>
+          <h3 class="mt-2 text-xl font-bold">Integrează mai mult</h3>
+          <p class="mt-3 text-sm leading-relaxed text-gray-300">Planifică un sistem premium cu mai multe tipuri de echipamente și automatizări coordonate în toată locuința.</p>
+        </li>
+      </ol>
+      <p class="mx-auto mt-6 max-w-3xl text-center text-xs leading-relaxed text-gray-500">Planificăm extinderea cu atenție la compatibilitate, ca investiția de început să poată rămâne utilă pe măsură ce adaugi funcții.</p>
+    </div>
   </section>
 
   <section class="bg-main-blue px-5 py-16 text-white md:px-8 lg:py-20">
@@ -188,6 +219,6 @@ const faqs = [
       <a href="/contact#contact-form" class="inline-flex min-h-12 items-center justify-center rounded-xl bg-main-gold px-6 py-3 font-semibold text-white transition hover:bg-secondary-gold">Cere recomandarea ta</a>
       <a href="tel:+40740543785" class="inline-flex min-h-12 items-center justify-center rounded-xl border border-white/30 px-6 py-3 font-semibold text-white transition hover:bg-white/10">Sună: 0740 543 785</a>
     </div>
-    <p class="mt-6 text-xs text-gray-400">Lucrăm cu produse SONOFF selectate în funcție de compatibilitate și de configurația locuinței.</p>
+    <p class="mt-6 text-xs text-gray-400">SONOFF este una dintre opțiunile pe care le putem include; alegem marca și nivelul echipamentelor după compatibilitate, buget și cerințele locuinței.</p>
   </section>
 </MainLayout>
